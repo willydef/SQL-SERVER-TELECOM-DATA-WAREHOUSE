@@ -71,6 +71,19 @@ DAX measures are used to calculate business indicators, including:
 - Contracts with an activation date
 - Contracts without an activation date
 - Activation date completeness rates
+  ## 6. Project Screenshots | Captures du projet
+
+### 6.1 Power BI Dashboard
+
+![Telecom Power BI Dashboard](Screenshots/DASHBOARD_COMPLETE%20.PNG)
+
+### 6.2 SSIS ETL Pipeline
+
+![SSIS ETL Pipeline](Screenshots/SSIS_ETL_PIPELINE.PNG)
+
+### 6.3 Star Schema Data Warehouse
+
+![Telecom Star Schema](Screenshots/mod%C3%A8le%20en%20%C3%A9toile.PNG)
 
 ### Dashboard Visualizations
 
