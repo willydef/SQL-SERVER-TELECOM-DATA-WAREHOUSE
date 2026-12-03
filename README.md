@@ -42,6 +42,51 @@ L'objectif est de centraliser les données de plusieurs services Télécom afin 
 ## 3. Data Warehouse Architecture | Architecture
 
 The Data Warehouse follows a **Star Schema** design.
+## 4.1 Data Pipeline Architecture | Architecture du flux de données
+
+The project follows this end-to-end data integration and reporting workflow:
+
+```text
+       TELECOM DATA SOURCES
+   ┌──────┬──────┬──────┬──────┐
+   │  FO  │ XDSL │  FR  │  LS  │
+   └──────┴──────┴──────┴──────┘
+                |
+                v
+       SQL SERVER STAGING
+   ┌──────────────────────────┐
+   │ stg.FO | stg.XDSL        │
+   │ stg.FR | stg.LS          │
+   └──────────────────────────┘
+                |
+                v
+           SSIS ETL
+   ┌──────────────────────────┐
+   │ Data Integration         │
+   │ Data Transformation      │
+   │ Data Loading             │
+   └──────────────────────────┘
+                |
+                v
+       DATA WAREHOUSE
+   ┌──────────────────────────┐
+   │       DimDate            │
+   │          |               │
+   │      FactTelecom         │
+   │          |               │
+   │      DimService          │
+   └──────────────────────────┘
+                |
+                v
+         POWER BI
+   ┌──────────────────────────┐
+   │ Power Query              │
+   │ DAX Measures             │
+   │ Interactive Dashboard    │
+   └──────────────────────────┘
+```
+
+**Data flow:** Source Systems → Staging → SSIS ETL → Data Warehouse → Power BI.
 
 ### Fact Table
 - `FactTelecom`
